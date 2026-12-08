@@ -64,7 +64,7 @@ private struct MonitorContent: View {
                 CPUSection(model: model)
             }
 
-            MetricCard(showsBorder: false) {
+            MetricCard {
                 TopCPUUsersSection(users: model.topCPUUsers)
             }
             .zIndex(1)
@@ -210,23 +210,16 @@ private struct HeaderButton: View {
 }
 
 private struct MetricCard<Content: View>: View {
-    let showsBorder: Bool
     @ViewBuilder let content: () -> Content
-
-    init(showsBorder: Bool = true, @ViewBuilder content: @escaping () -> Content) {
-        self.showsBorder = showsBorder
-        self.content = content
-    }
 
     var body: some View {
         content()
             .padding(12)
             .background(Color.black.opacity(0.13), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay {
-                if showsBorder {
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.08), lineWidth: 0.5)
-                }
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.08), lineWidth: 0.5)
+                    .allowsHitTesting(false)
             }
     }
 }
